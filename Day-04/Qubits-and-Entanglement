@@ -1,0 +1,121 @@
+OPENQASM 3.0;
+include "stdgates.inc";
+
+// ============================================================================
+// MODULE 4: Qubits, Superposition & Entanglement (All 6 Practicals Combined)
+// Note: OpenQASM 3.0 allows only one qubit/bit declaration per program.
+// Uncomment ONE practical section at a time to run on IBM Quantum Composer.
+// ============================================================================
+
+
+// ----------------------------------------------------------------------------
+// PRACTICAL 1: Single-Qubit States (|0>, |1>, |+>, |->, |i>)
+// Expected: |0> -> 100% 0 | |1> -> 100% 1 | |+>, |->, |i> -> 50% / 50%
+// ----------------------------------------------------------------------------
+/*
+qubit[1] q;
+bit[1] c;
+
+// Keep ONE state gate uncommented:
+x q[0];             // |1> state
+// h q[0];          // |+> state
+// x q[0]; h q[0];  // |-> state
+// h q[0]; s q[0];  // |i> state
+// (no gate)        // |0> state
+
+c = measure q;
+*/
+
+
+// ----------------------------------------------------------------------------
+// PRACTICAL 2: Visualize the Bloch Sphere
+// Expected: ~75% on 0 and ~25% on 1
+// ----------------------------------------------------------------------------
+/*
+qubit[1] q;
+bit[1] c;
+
+ry(pi/3) q[0];  // tilt 60 degrees from |0>
+rz(pi/2) q[0];  // spin 90 degrees around vertical Z-axis
+
+c = measure q;
+*/
+
+
+// ----------------------------------------------------------------------------
+// PRACTICAL 3: Two-Qubit Entanglement
+// Expected: 50% on 00 and 50% on 11 (never 01 or 10)
+// ----------------------------------------------------------------------------
+/*
+qubit[2] q;
+bit[2] c;
+
+h q[0];
+cx q[0], q[1];
+
+c = measure q;
+*/
+
+
+// ----------------------------------------------------------------------------
+// PRACTICAL 4: Bell States (Phi+, Phi-, Psi+, Psi-)
+// Expected: Phi+/Phi- -> 50% 00, 50% 11 | Psi+/Psi- -> 50% 01, 50% 10
+// ----------------------------------------------------------------------------
+/*
+qubit[2] q;
+bit[2] c;
+
+// Uncomment extra gates to select the Bell state:
+// Phi+ : (no extra gate)
+// Phi- : x q[0];
+// Psi+ : x q[1];
+// Psi- : x q[0]; x q[1];
+
+h q[0];
+cx q[0], q[1];
+
+c = measure q;
+*/
+
+
+// ----------------------------------------------------------------------------
+// PRACTICAL 5: GHZ States (Three-Qubit Entanglement)
+// Expected: 50% on 000 and 50% on 111
+// ----------------------------------------------------------------------------
+/*
+qubit[3] q;
+bit[3] c;
+
+h q[0];
+cx q[0], q[1];
+cx q[0], q[2];
+
+c = measure q;
+*/
+
+
+// ----------------------------------------------------------------------------
+// PRACTICAL 6: Quantum Teleportation (Active by Default)
+// Expected: Only 000, 001, 010, 011 (~25% each); q[2] always returns to 0
+// ----------------------------------------------------------------------------
+qubit[3] q;
+bit[1] c;
+
+// 1. Prepare secret state on q[0]
+ry(1.0) q[0];
+
+// 2. Create entangled Bell pair between q[1] and q[2]
+h q[1];
+cx q[1], q[2];
+
+// 3. Alice entangles secret qubit with her half and applies Hadamard
+cx q[0], q[1];
+h q[0];
+
+// 4. Bob applies conditional corrections to recover the state
+cx q[1], q[2];
+cz q[0], q[2];
+
+// 5. Verification step (uncomputes secret rotation to confirm arrival)
+ry(-1.0) q[2];
+c[0] = measure q[2];
