@@ -1,0 +1,199 @@
+/*
+===============================================================================
+  DAY 06 | QUANTUM COMPUTING INTERNSHIP (LEARN • EXPLORE • BUILD)
+  Topic: IBM Quantum Platform & Quantum Gates Practice (OpenQASM 3.0)
+===============================================================================
+
+  PLATFORM & TOOLS EXPLORED:
+  - IBM Quantum Composer (Visual circuit builder + OpenQASM 3.0 editor)
+  - IBM Quantum Lab & Statevector Simulator
+  - Probability Histograms, Statevector Amplitudes & Q-Sphere Phase Visualizer
+
+  GATES PRACTICED:
+  - Pauli Gates: X (bit-flip), Y (bit-flip + i phase), Z (phase flip)
+  - Superposition & Phase: H (50/50 split), S (pi/2 phase), T (pi/4 phase)
+  - Parametric Rotations: Rx(theta), Ry(theta), Rz(theta)
+  - Multi-Qubit Gates: CNOT (cx), SWAP (swap), Controlled-Z (cz)
+
+  KEY TAKEAWAYS:
+  1. Phase gates (Z, S, T, CZ) alter relative phase ([0, -1]) without changing
+     Z-basis probabilities unless sandwiched between Hadamard (H) gates.
+  2. Ry(theta) tunes custom probability splits (e.g., Ry(pi/3) -> 75% |0>, 25% |1>).
+  3. Unitary circuits are reversible: applying inverse gates (cx then h)
+     disentangles a Bell state back to |00>.
+===============================================================================
+*/
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+// ============================================================================
+// PART 1: SINGLE-QUBIT PAULI & HADAMARD GATES
+// ============================================================================
+qubit[1] q;
+bit[1] c;
+
+// 1.1 Pauli-X: Turn |0> into a certain |1> (100% |1>)
+x q[0];
+c = measure q;
+
+// 1.2 Hadamard: Fair quantum coin (50% |0>, 50% |1>)
+reset q[0];
+h q[0];
+c = measure q;
+
+// 1.3 Pauli-Y: Bit-flip |0> -> i|1> (adds pi/2 imaginary phase)
+reset q[0];
+y q[0];
+c = measure q;
+
+// 1.4 Double Hadamard: H * H = I (returns deterministically to |0>)
+reset q[0];
+h q[0];
+h q[0];
+c = measure q;
+
+
+// ============================================================================
+// PART 2: PHASE GATES & INTERFERENCE (H - GATE - H)
+// ============================================================================
+
+// 2.1 Pauli-Z on |0> (leaves |0> unchanged)
+reset q[0];
+z q[0];
+c = measure q;
+
+// 2.2 Prepare |1> and apply Pauli-Z (state becomes -|1>, probability stays 100% |1>)
+reset q[0];
+x q[0];
+z q[0];
+c = measure q;
+
+// 2.3 Z sandwiched between two H gates -> flips |0> to |1> (100% |1>)
+reset q[0];
+h q[0];
+z q[0];
+h q[0];
+c = measure q;
+
+// 2.4 S gate (pi/2 phase) between two H gates -> 50% |0>, 50% |1>
+reset q[0];
+h q[0];
+s q[0];
+h q[0];
+c = measure q;
+
+// 2.5 T gate (pi/4 phase) between two H gates -> ~85.4% |0>, ~14.6% |1>
+reset q[0];
+h q[0];
+t q[0];
+h q[0];
+c = measure q;
+
+
+// ============================================================================
+// PART 3: PARAMETRIC ROTATION GATES (Rx, Ry, Rz)
+// ============================================================================
+
+// 3.1 Biased quantum coin: 75% |0> and 25% |1> via Ry(pi/3)
+reset q[0];
+ry(pi/3) q[0];
+c = measure q;
+
+// 3.2 Equal superposition using Ry(pi/2) instead of H
+reset q[0];
+ry(pi/2) q[0];
+c = measure q;
+
+// 3.3 Full bit-flip using Ry(pi)
+reset q[0];
+ry(pi) q[0];
+c = measure q;
+
+// 3.4 Rx(pi/2) on |0> -> 50/50 split with -i relative phase on |1>
+reset q[0];
+rx(pi/2) q[0];
+c = measure q;
+
+// 3.5 Rz(pi/2) on |0> -> probabilities unchanged (100% |0>)
+reset q[0];
+rz(pi/2) q[0];
+c = measure q;
+
+
+// ============================================================================
+// PART 4: MULTI-QUBIT GATES (CNOT, SWAP, CZ) & BELL STATES
+// ============================================================================
+qubit[2] q2;
+bit[2] c2;
+
+// 4.1 Two independent fair quantum coins
+h q2[0];
+h q2[1];
+c2 = measure q2;
+
+// 4.2 CNOT with control = 1 -> flips target to |11>
+reset q2;
+x q2[0];
+cx q2[0], q2[1];
+c2 = measure q2;
+
+// 4.3 CNOT with control = 0 -> target stays |00>
+reset q2;
+cx q2[0], q2[1];
+c2 = measure q2;
+
+// 4.4 SWAP state |10> -> |01>
+reset q2;
+x q2[0];
+swap q2[0], q2[1];
+c2 = measure q2;
+
+// 4.5 CZ on |11> -> applies -1 phase (100% |11> probability unchanged)
+reset q2;
+x q2[0];
+x q2[1];
+cz q2[0], q2[1];
+c2 = measure q2;
+
+// 4.6 Bell State |Phi+> = (|00> + |11>) / sqrt(2)
+reset q2;
+h q2[0];
+cx q2[0], q2[1];
+c2 = measure q2;
+
+// 4.7 Bell State |Phi-> = (|00> - |11>) / sqrt(2)
+reset q2;
+x q2[0];
+h q2[0];
+cx q2[0], q2[1];
+c2 = measure q2;
+
+// 4.8 Create |Phi+> and un-entangle back to |00>
+reset q2;
+h q2[0];
+cx q2[0], q2[1];
+cx q2[0], q2[1];
+h q2[0];
+c2 = measure q2;
+
+
+// ============================================================================
+// PART 5: THREE-QUBIT GHZ ENTANGLEMENT & UNIFORM SUPERPOSITION
+// ============================================================================
+qubit[3] q3;
+bit[3] c3;
+
+// 5.1 3-Qubit GHZ Entangled State: (|000> + |111>) / sqrt(2)
+h q3[0];
+cx q3[0], q3[1];
+cx q3[1], q3[2];
+c3 = measure q3;
+
+// 5.2 Uniform superposition across all 3 qubits (12.5% per state)
+reset q3;
+h q3[0];
+h q3[1];
+h q3[2];
+c3 = measure q3;
+```[cite: 2, 3, 4, 5, 6, 7]
