@@ -1,79 +1,174 @@
 
-OPENQASM 2.0;
-include "qelib1.inc";
+
+OPENQASM 3.0;
+include "stdgates.inc";
 
 // ==========================================
-// DAY 03 - 20 QUANTUM GATE PRACTICE QUESTIONS
+// DAY 07- 20 QUANTUM GATE PRACTICE QUESTIONS
+// OPENQASM VERSION 3.0
 // ==========================================
 
 
 // Q1. Apply X gate twice
-qreg q1[1];
-creg c1[1];
-x q1[0];
-x q1[0];
-measure q1[0] -> c1[0];
+qubit q1;
+bit c1;
+x q1;
+x q1;
+c1 = measure q1;
 
 
 // Q2. Apply Z followed by X
-qreg q2[1];
-creg c2[1];
-x q2[0];
-z q2[0];
-x q2[0];
-measure q2[0] -> c2[0];
+qubit q2;
+bit c2;
+z q2;
+x q2;
+c2 = measure q2;
 
 
 // Q3. Apply H gate twice
-qreg q3[1];
-creg c3[1];
-h q3[0];
-h q3[0];
-measure q3[0] -> c3[0];
+qubit q3;
+bit c3;
+h q3;
+h q3;
+c3 = measure q3;
 
 
-// Q4. Apply X, Z and X
-qreg q4[1];
-creg c4[1];
-x q4[0];
-z q4[0];
-x q4[0];
-measure q4[0] -> c4[0];
+// Q4. Apply X, Z and X gates
+qubit q4;
+bit c4;
+x q4;
+z q4;
+x q4;
+c4 = measure q4;
 
 
 // Q5. Apply H followed by X
-qreg q5[1];
-creg c5[1];
-h q5[0];
-x q5[0];
-measure q5[0] -> c5[0];
+qubit q5;
+bit c5;
+h q5;
+x q5;
+c5 = measure q5;
 
 
 // Q6. Apply RY(pi)
-qreg q6[1];
-creg c6[1];
-ry(pi) q6[0];
-measure q6[0] -> c6[0];
+qubit q6;
+bit c6;
+ry(pi) q6;
+c6 = measure q6;
 
 
 // Q7. Apply RX(pi/2)
-qreg q7[1];
-creg c7[1];
-rx(pi/2) q7[0];
-measure q7[0] -> c7[0];
+qubit q7;
+bit c7;
+rx(pi/2) q7;
+c7 = measure q7;
 
 
 // Q8. Apply RZ(pi)
-qreg q8[1];
-creg c8[1];
-rz(pi) q8[0];
-measure q8[0] -> c8[0];
+qubit q8;
+bit c8;
+rz(pi) q8;
+c8 = measure q8;
 
 
 // Q9. Apply H, Z and H
-qreg q9[1];
-creg c9[1];
-h q9[0];
+qubit q9;
+bit c9;
+h q9;
+z q9;
+h q9;
+c9 = measure q9;
+
+
+// Q10. Apply T followed by T-dagger
+qubit q10;
+bit c10;
+t q10;
+tdg q10;
+c10 = measure q10;
+
+
+// Q11. Apply X to second qubit
+qubit[2] q11;
+bit[2] c11;
+x q11[1];
+c11 = measure q11;
+
+
+// Q12. Apply X to both qubits
+qubit[2] q12;
+bit[2] c12;
+x q12[0];
+x q12[1];
+c12 = measure q12;
+
+
+// Q13. CNOT: first qubit control, second target
+// Assumption: initial state |10>
+qubit[2] q13;
+bit[2] c13;
+x q13[0];
+cx q13[0], q13[1];
+c13 = measure q13;
+
+
+// Q14. CNOT when control is zero
+qubit[2] q14;
+bit[2] c14;
+cx q14[0], q14[1];
+c14 = measure q14;
+
+
+// Q15. CZ gate on |11>
+qubit[2] q15;
+bit[2] c15;
+x q15[0];
+x q15[1];
+cz q15[0], q15[1];
+c15 = measure q15;
+
+
+// Q16. SWAP gate on |01>
+qubit[2] q16;
+bit[2] c16;
+x q16[1];
+swap q16[0], q16[1];
+c16 = measure q16;
+
+
+// Q17. Bell state using H and CNOT
+qubit[2] q17;
+bit[2] c17;
+h q17[0];
+cx q17[0], q17[1];
+c17 = measure q17;
+
+
+// Q18. GHZ state using three qubits
+qubit[3] q18;
+bit[3] c18;
+h q18[0];
+cx q18[0], q18[1];
+cx q18[0], q18[2];
+c18 = measure q18;
+
+
+// Q19. Toffoli with both controls equal to 1
+qubit[3] q19;
+bit[3] c19;
+x q19[0];
+x q19[1];
+ccx q19[0], q19[1], q19[2];
+c19 = measure q19;
+
+
+// Q20. Toffoli with only one control equal to 1
+qubit[3] q20;
+bit[3] c20;
+x q20[0];
+ccx q20[0], q20[1], q20[2];
+c20 = measure q20;
+
 z q9[0];
 h q9[0];
 measure q9[0] -> c9[0];
