@@ -1,1 +1,170 @@
 
+OPENQASM 2.0;
+include "qelib1.inc";
+
+// ==========================================
+// DAY 03 - 20 QUANTUM GATE PRACTICE QUESTIONS
+// ==========================================
+
+
+// Q1. Apply X gate twice
+qreg q1[1];
+creg c1[1];
+x q1[0];
+x q1[0];
+measure q1[0] -> c1[0];
+
+
+// Q2. Apply Z followed by X
+qreg q2[1];
+creg c2[1];
+x q2[0];
+z q2[0];
+x q2[0];
+measure q2[0] -> c2[0];
+
+
+// Q3. Apply H gate twice
+qreg q3[1];
+creg c3[1];
+h q3[0];
+h q3[0];
+measure q3[0] -> c3[0];
+
+
+// Q4. Apply X, Z and X
+qreg q4[1];
+creg c4[1];
+x q4[0];
+z q4[0];
+x q4[0];
+measure q4[0] -> c4[0];
+
+
+// Q5. Apply H followed by X
+qreg q5[1];
+creg c5[1];
+h q5[0];
+x q5[0];
+measure q5[0] -> c5[0];
+
+
+// Q6. Apply RY(pi)
+qreg q6[1];
+creg c6[1];
+ry(pi) q6[0];
+measure q6[0] -> c6[0];
+
+
+// Q7. Apply RX(pi/2)
+qreg q7[1];
+creg c7[1];
+rx(pi/2) q7[0];
+measure q7[0] -> c7[0];
+
+
+// Q8. Apply RZ(pi)
+qreg q8[1];
+creg c8[1];
+rz(pi) q8[0];
+measure q8[0] -> c8[0];
+
+
+// Q9. Apply H, Z and H
+qreg q9[1];
+creg c9[1];
+h q9[0];
+z q9[0];
+h q9[0];
+measure q9[0] -> c9[0];
+
+
+// Q10. Apply T and T-dagger
+qreg q10[1];
+creg c10[1];
+t q10[0];
+tdg q10[0];
+measure q10[0] -> c10[0];
+
+
+// Q11. Apply X to second qubit
+qreg q11[2];
+creg c11[2];
+x q11[1];
+measure q11 -> c11;
+
+
+// Q12. Apply X to both qubits
+qreg q12[2];
+creg c12[2];
+x q12[0];
+x q12[1];
+measure q12 -> c12;
+
+
+// Q13. CNOT first qubit control, second target
+// Assumption: initial state |10>
+qreg q13[2];
+creg c13[2];
+x q13[0];
+cx q13[0],q13[1];
+measure q13 -> c13;
+
+
+// Q14. CNOT with control qubit 0
+qreg q14[2];
+creg c14[2];
+cx q14[0],q14[1];
+measure q14 -> c14;
+
+
+// Q15. CZ gate on |11>
+qreg q15[2];
+creg c15[2];
+x q15[0];
+x q15[1];
+cz q15[0],q15[1];
+measure q15 -> c15;
+
+
+// Q16. SWAP gate on |01>
+qreg q16[2];
+creg c16[2];
+x q16[1];
+swap q16[0],q16[1];
+measure q16 -> c16;
+
+
+// Q17. Bell state using H and CNOT
+qreg q17[2];
+creg c17[2];
+h q17[0];
+cx q17[0],q17[1];
+measure q17 -> c17;
+
+
+// Q18. GHZ state using three qubits
+qreg q18[3];
+creg c18[3];
+h q18[0];
+cx q18[0],q18[1];
+cx q18[0],q18[2];
+measure q18 -> c18;
+
+
+// Q19. Toffoli with both controls 1
+qreg q19[3];
+creg c19[3];
+x q19[0];
+x q19[1];
+ccx q19[0],q19[1],q19[2];
+measure q19 -> c19;
+
+
+// Q20. Toffoli with only one control 1
+qreg q20[3];
+creg c20[3];
+x q20[0];
+ccx q20[0],q20[1],q20[2];
+measure q20 -> c20;
+
